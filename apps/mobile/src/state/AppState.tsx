@@ -10,8 +10,6 @@ import { cartReducer, emptyCart, type CartAction, type CartLine, type CartState 
 export type OrderStatus = 'received' | 'preparing' | 'ready' | 'cancelled';
 
 export interface PlacedOrder {
-  /** Database id of the order; absent for sample-shop orders, which only exist on this device. */
-  orderId?: string;
   code: string;
   shopId: string;
   shopName: string;
@@ -20,7 +18,7 @@ export interface PlacedOrder {
   pickupLabel: string;
   payment: 'counter' | 'card';
   status: OrderStatus;
-  /** Set for orders placed in a real shop: the id and time the server gave, and the shop's prep time. */
+  /** Set for orders placed in a real shop (absent for sample-shop orders, which only exist on this device): the id and time the server gave, and the shop's prep time. */
   orderId?: string;
   placedAt?: string;
   prepMinutes?: number;

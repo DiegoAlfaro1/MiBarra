@@ -105,8 +105,8 @@ export function useCheckout() {
     submitted.current = true;
 
     let code = 'A-1042';
-    let totalCents = total;
     let orderId: string | undefined;
+    let totalCents = total;
     let placedAt: string | undefined;
     if (shop.live) {
       // Orders for real shops need a MiBarra account (the guest session has no login).
@@ -128,8 +128,8 @@ export function useCheckout() {
           checkoutKey.current,
         );
         code = orderCode(order.id);
-        totalCents = order.total_cents;
         orderId = order.id;
+        totalCents = order.total_cents;
         placedAt = order.created_at;
       } catch (e) {
         submitted.current = false;
@@ -143,6 +143,7 @@ export function useCheckout() {
     }
 
     placeOrder({
+      orderId,
       code,
       shopId: shop.id,
       shopName: shop.name,
@@ -151,7 +152,6 @@ export function useCheckout() {
       pickupLabel,
       payment,
       status: 'received',
-      orderId,
       placedAt,
       prepMinutes: shop.prepMinutes,
     });
